@@ -1,0 +1,12 @@
+Modules including Shifts: 185, external entry points: 62
+Kernel replay passed for 2175 unique logical declarations.
+Theorem entries: 1659, identical repeated declarations: 6.
+No new logical axioms. Excluded 887 unsafe or partial compiler entries.
+OK Shifts.multiplicity_descent
+OK Shifts.phaseB6_countable
+OK Shifts.shiftSeparation
+OK Shifts.prescribed_shift
+OK Shifts.two_bilateral_shifts
+OK Shifts.weaklyClosed_separation_unconditional
+OK Shifts.fixed_shift_threshold
+OK Shifts.rosenthal_prescribed_bilateral

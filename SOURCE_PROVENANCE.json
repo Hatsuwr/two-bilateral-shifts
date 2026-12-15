@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "release": "https://github.com/Hatsuwr/two-bilateral-shifts/releases/tag/v1.0.0",
+  "assets": [
+    {
+      "asset": "Two-bilateral-shifts-Lean-core.zip",
+      "sha256": "7794c31a1efdaa4c6d2fad7215f28029f95b62abecf0b46f7672802fc14547eb",
+      "files": 196,
+      "repository_directory": "lean",
+      "archive_prefix": "BilateralShifts/"
+    },
+    {
+      "asset": "Rook-A2-finite-block-complete.zip",
+      "sha256": "8e1baee238d923d061f6cc566142859d82c96ba5d01909f2e4b8fba1cc69dfb8",
+      "files": 133,
+      "repository_directory": "finite-block",
+      "archive_prefix": ""
+    },
+    {
+      "asset": "Two-bilateral-shifts-TeX.zip",
+      "sha256": "1eec8b90fe3a00aa09ddecb1a9b17fdd0a23acaba1c0cf621d4514d0fa169028",
+      "files": 1,
+      "repository_directory": "paper/v1",
+      "archive_prefix": ""
+    },
+    {
+      "asset": "Two-bilateral-shifts.pdf",
+      "sha256": "c7419eb9b5da13e448f7ee28ccf909597cc5551f72f7e4f82a0e8c00dd4cc31b",
+      "source": "paper/v1/main.tex",
+      "repository_file": "paper/v1/main.pdf"
+    }
+  ]
+}

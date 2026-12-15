@@ -1,0 +1,19 @@
+'Shifts.B4CoefficientCandidate.mixPi_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifts.B4CoefficientCandidate.mix_onto_of_reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifts.B4CoefficientCandidate.exists_const_isometry_exact_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Shifts.phaseB4TupleConstantRange_of_finite_coeffBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifts.phaseB5Descent_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifts.phaseB6_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Shifts.phaseB6_countable {n : ℕ} (hn : 0 < n) :
+  (∃ K, Shifts.Wold.IsBilateralWith Shifts.phaseCircleS K ∧ Module.finrank ℂ ↥K = 1) ∧
+    ∃ T,
+      (∃ K, Shifts.Wold.IsBilateralWith T K ∧ Nonempty (HilbertBasis ℕ ℂ ↥K)) ∧
+        (∃ B, ∀ (i : ℤ) (j : ℕ), T (B (i, j)) = B (i + 1, j)) ∧
+          Shifts.ExactOrder Shifts.phaseCircleS T n ∧
+            Shifts.B3.CommonWitness Shifts.phaseCircleS T n ∧
+              ∀ (B : Subalgebra ℂ (↥Shifts.PhaseL2 →L[ℂ] ↥Shifts.PhaseL2)),
+                Shifts.op Shifts.phaseCircleS ∈ B →
+                  Shifts.op T ∈ B →
+                    ContinuousLinearMap.adjoint (Shifts.op Shifts.phaseCircleS) ∈ B → Shifts.sotClosure ↑B = Set.univ

@@ -1,0 +1,198 @@
+Shifts.two_bilateral_shifts.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  (S : H ≃ₗᵢ[ℂ] H) (hS : ∃ K, Shifts.Wold.IsBilateralWith S K ∧ Module.finrank ℂ ↥K = 1) {n : ℕ} (hn : 0 < n) :
+  ∃ T,
+    (∃ K, Shifts.Wold.IsBilateralWith T K ∧ Nonempty (HilbertBasis ℕ ℂ ↥K)) ∧
+      (∃ b, ∀ (i : ℤ) (j : ℕ), T (b (i, j)) = b (i + 1, j)) ∧
+        let A := ↑(Shifts.pairAlg S T);
+        let W := Shifts.wotClosure A;
+        Shifts.TransitiveAt A n ∧
+          ¬Shifts.TransitiveAt W (n + 1) ∧
+            (∃ x,
+                LinearIndependent ℂ x ∧
+                  ∑ i, ‖x i‖ ^ 2 = 1 ∧
+                    IsLeast ((fun B => ∑ i, ‖B (x i) - (ContinuousLinearMap.adjoint (Shifts.op S)) (x i)‖ ^ 2) '' W)
+                      1) ∧
+              Metric.infDist (ContinuousLinearMap.adjoint (Shifts.op S)) W = 1
+Shifts.shiftSeparation.{u_2} (E : Type u_2) [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] :
+  Shifts.ShiftSeparation E
+Shifts.prescribed_shift.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  (S : H ≃ₗᵢ[ℂ] H) (hS : Shifts.SimpleShift S) {n : ℕ} (hn : 0 < n) :
+  (∃ K, Shifts.Wold.IsBilateralWith S K ∧ Module.finrank ℂ ↥K = 1) ∧
+    ∃ T,
+      Shifts.InfiniteShift T ∧
+        (∃ K, Shifts.Wold.IsBilateralWith T K ∧ Nonempty (HilbertBasis ℕ ℂ ↥K)) ∧
+          (∃ B, ∀ (i : ℤ) (j : ℕ), T (B (i, j)) = B (i + 1, j)) ∧
+            Shifts.ExactOrder S T n ∧
+              Shifts.B3.CommonWitness S T n ∧
+                ∀ (B : Subalgebra ℂ (H →L[ℂ] H)),
+                  Shifts.op S ∈ B →
+                    Shifts.op T ∈ B → ContinuousLinearMap.adjoint (Shifts.op S) ∈ B → Shifts.sotClosure ↑B = Set.univ
+Shifts.exists_shift_pair.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  [TopologicalSpace.SeparableSpace H] (hi : ¬FiniteDimensional ℂ H) :
+  ∃ S,
+    Shifts.SimpleShift S ∧
+      ∀ (n : ℕ), 0 < n → ∃ T, Shifts.InfiniteShift T ∧ Shifts.ExactOrder S T n ∧ Shifts.B3.CommonWitness S T n
+Shifts.multiplicity_descent.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  [TopologicalSpace.SeparableSpace H] {r : ℕ} (hr : 0 < r) (T : H ≃ₗᵢ[ℂ] H)
+  (h : Shifts.InfiniteShift (Shifts.ampShift T r)) : Shifts.InfiniteShift T
+Shifts.weaklyClosed_separation.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  [TopologicalSpace.SeparableSpace H] (hi : ¬FiniteDimensional ℂ H) {n : ℕ} (hn : 0 < n) :
+  ∃ A, Shifts.wotClosure ↑A = ↑A ∧ Shifts.TransitiveAt (↑A) n ∧ ¬Shifts.TransitiveAt (↑A) (n + 1)
+Shifts.weaklyClosed_separation_unconditional {n : ℕ} (hn : 0 < n) :
+  TopologicalSpace.SeparableSpace ↥Shifts.PhaseL2 ∧
+    ¬FiniteDimensional ℂ ↥Shifts.PhaseL2 ∧
+      ∃ A, Shifts.wotClosure ↑A = ↑A ∧ Shifts.TransitiveAt (↑A) n ∧ ¬Shifts.TransitiveAt (↑A) (n + 1)
+Shifts.phaseB6_countable {n : ℕ} (hn : 0 < n) :
+  (∃ K, Shifts.Wold.IsBilateralWith Shifts.phaseCircleS K ∧ Module.finrank ℂ ↥K = 1) ∧
+    ∃ T,
+      (∃ K, Shifts.Wold.IsBilateralWith T K ∧ Nonempty (HilbertBasis ℕ ℂ ↥K)) ∧
+        (∃ B, ∀ (i : ℤ) (j : ℕ), T (B (i, j)) = B (i + 1, j)) ∧
+          Shifts.ExactOrder Shifts.phaseCircleS T n ∧
+            Shifts.B3.CommonWitness Shifts.phaseCircleS T n ∧
+              ∀ (B : Subalgebra ℂ (↥Shifts.PhaseL2 →L[ℂ] ↥Shifts.PhaseL2)),
+                Shifts.op Shifts.phaseCircleS ∈ B →
+                  Shifts.op T ∈ B →
+                    ContinuousLinearMap.adjoint (Shifts.op Shifts.phaseCircleS) ∈ B → Shifts.sotClosure ↑B = Set.univ
+Shifts.simpleShift_iff_rank_one.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  (S : H ≃ₗᵢ[ℂ] H) : Shifts.SimpleShift S ↔ ∃ K, Shifts.Wold.IsBilateralWith S K ∧ Module.finrank ℂ ↥K = 1
+Shifts.adjoint_op.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+  (U : E ≃ₗᵢ[ℂ] E) : ContinuousLinearMap.adjoint (Shifts.op U) = Shifts.op U.symm
+def Shifts.ShiftSeparation.{u_2} : (H : Type u_2) →
+  [inst : NormedAddCommGroup H] → [inst_1 : InnerProductSpace ℂ H] → [inst : CompleteSpace H] → Prop :=
+fun H [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] =>
+  ∀ (S : H ≃ₗᵢ[ℂ] H), Shifts.SimpleShift S → ∀ (n : ℕ), 1 ≤ n → ∃ T, Shifts.InfiniteShift T ∧ Shifts.ExactOrder S T n
+def Shifts.SimpleShift.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : InnerProductSpace ℂ E] → (E ≃ₗᵢ[ℂ] E) → Prop :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℂ E] S => ∃ e, ‖e‖ = 1 ∧ Shifts.FourierGenerator S e
+def Shifts.FourierGenerator.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : InnerProductSpace ℂ E] → (E ≃ₗᵢ[ℂ] E) → E → Prop :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℂ E] S e =>
+  ∀ (x : E), HasSum (fun k => inner ((S ^ k) e) x • (S ^ k) e) x
+def Shifts.InfiniteShift.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : InnerProductSpace ℂ E] → (E ≃ₗᵢ[ℂ] E) → Prop :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℂ E] T =>
+  ∃ K, Shifts.Wold.IsBilateralWith T K ∧ ¬FiniteDimensional ℂ ↥K
+def Shifts.Wold.IsBilateralWith.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : InnerProductSpace ℂ E] → (E ≃ₗᵢ[ℂ] E) → Submodule ℂ E → Prop :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℂ E] Y K =>
+  IsClosed ↑K ∧
+    (∀ x ∈ K, ∀ y ∈ K, ∀ (i j : ℤ), i ≠ j → inner ((Y ^ i) x) ((Y ^ j) y) = 0) ∧
+      Dense ↑(⨆ i, Submodule.map (↑(Y ^ i).toLinearEquiv) K)
+def Shifts.ampShift.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℂ E] → (E ≃ₗᵢ[ℂ] E) → (n : ℕ) → (PiLp 2 fun x => E) ≃ₗᵢ[ℂ] PiLp 2 fun x => E :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℂ E] S n => LinearIsometryEquiv.piLpCongrRight 2 fun x => S
+@[reducible] def Shifts.pairAlg.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℂ E] → (E ≃ₗᵢ[ℂ] E) → (E ≃ₗᵢ[ℂ] E) → Subalgebra ℂ (E →L[ℂ] E) :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℂ E] S T => Shifts.generated (Shifts.op S) (Shifts.op T)
+def Shifts.generated.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℂ E] → (E →L[ℂ] E) → (E →L[ℂ] E) → Subalgebra ℂ (E →L[ℂ] E) :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℂ E] S T => Algebra.adjoin ℂ {S, T}
+def Shifts.orbit.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℂ E] → Set (E →L[ℂ] E) → {k : ℕ} → (Fin k → E) → Set (Fin k → E) :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℂ E] A {k} x => (fun B i => B (x i)) '' A
+def Shifts.TransitiveAt.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : InnerProductSpace ℂ E] → Set (E →L[ℂ] E) → ℕ → Prop :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℂ E] A k =>
+  ∀ (x : Fin k → E), LinearIndependent ℂ x → Dense (Shifts.orbit A x)
+def Shifts.coeff.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : InnerProductSpace ℂ E] → (E →L[ℂ] E) → E × E → ℂ :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℂ E] B z => inner (B z.1) z.2
+def Shifts.wotClosure.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : InnerProductSpace ℂ E] → Set (E →L[ℂ] E) → Set (E →L[ℂ] E) :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℂ E] A => Shifts.coeff ⁻¹' closure (Shifts.coeff '' A)
+def Shifts.ExactOrder.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : InnerProductSpace ℂ E] → (E ≃ₗᵢ[ℂ] E) → (E ≃ₗᵢ[ℂ] E) → ℕ → Prop :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℂ E] S T n =>
+  let A := ↑(Shifts.pairAlg S T);
+  Shifts.TransitiveAt A n ∧
+    ¬Shifts.TransitiveAt (Shifts.wotClosure A) (n + 1) ∧
+      (∃ x,
+          LinearIndependent ℂ x ∧
+            ∑ i, ‖x i‖ ^ 2 = 1 ∧ IsLeast ((fun B => ∑ i, ‖B (x i) - S.symm (x i)‖ ^ 2) '' Shifts.wotClosure A) 1) ∧
+        Metric.infDist (Shifts.op S.symm) (Shifts.wotClosure A) = 1
+def Shifts.B3.words.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℂ E] → (E ≃ₗᵢ[ℂ] E) → (E ≃ₗᵢ[ℂ] E) → Subsemigroup (E ≃ₗᵢ[ℂ] E) :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℂ E] S T => Subsemigroup.closure {S, T}
+def Shifts.B3.CommonWitness.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : InnerProductSpace ℂ E] → (E ≃ₗᵢ[ℂ] E) → (E ≃ₗᵢ[ℂ] E) → ℕ → Prop :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℂ E] S T n =>
+  let A := Shifts.wotClosure ↑(Shifts.pairAlg S T);
+  ∃ x,
+    LinearIndependent ℂ x ∧
+      ∑ i, ‖x i‖ ^ 2 = 1 ∧
+        ∀ U ∈ Shifts.B3.words S T,
+          Metric.infDist (Shifts.op U.symm) A = 1 ∧ ∀ B ∈ A, ∑ i, ‖B (x i) - U.symm (x i)‖ ^ 2 = 1 + ∑ i, ‖B (x i)‖ ^ 2
+'Shifts.phaseB5Descent_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifts.phaseB4TupleConstantRange_of_finite_coeffBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifts.phaseB6_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifts.multiplicity_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifts.simpleShift_iff_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifts.prescribed_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifts.shiftSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifts.exists_simple_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifts.exists_shift_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifts.weaklyClosed_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifts.weaklyClosed_separation_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifts.two_bilateral_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Shifts.fixed_shift_threshold.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  (S : H ≃ₗᵢ[ℂ] H) (hS : ∃ K, Shifts.Wold.IsBilateralWith S K ∧ Module.finrank ℂ ↥K = 1) {n : ℕ} (hn : 0 < n) :
+  ∃ T,
+    Shifts.InfiniteShift T ∧
+      (∃ b, ∀ (i : ℤ) (j : ℕ), T (b (i, j)) = b (i + 1, j)) ∧
+        IsStarNormal (Shifts.op S) ∧
+          IsStarNormal (Shifts.op T) ∧
+            Shifts.ExactOrder S T n ∧
+              Shifts.B3.CommonWitness S T n ∧
+                let A := ↑(Shifts.pairAlg S T);
+                let W := ↑(Shifts.wotAlgebra (Shifts.pairAlg S T));
+                Shifts.TransitiveAt A 1 ∧
+                  (∀ (M : Submodule ℂ H), IsClosed ↑M → (∀ B ∈ A, ∀ x ∈ M, B x ∈ M) → M = ⊥ ∨ M = ⊤) ∧
+                    Shifts.sotClosure A = W ∧
+                      Shifts.sotClosure A ≠ Set.univ ∧
+                        Shifts.op S ∈ W ∧
+                          Shifts.op T ∈ W ∧
+                            ContinuousLinearMap.adjoint (Shifts.op S) ∉ W ∧
+                              Shifts.wotClosure W = W ∧
+                                Shifts.sotClosure W = W ∧
+                                  W ≠ Set.univ ∧
+                                    Shifts.TransitiveAt W n ∧
+                                      ¬Shifts.TransitiveAt W (n + 1) ∧
+                                        (∀ (M : Submodule ℂ H),
+                                            IsClosed ↑M → (∀ B ∈ W, ∀ x ∈ M, B x ∈ M) → M = ⊥ ∨ M = ⊤) ∧
+                                          ∀ (D : Subalgebra ℂ (H →L[ℂ] H)),
+                                            Shifts.op S ∈ D →
+                                              Shifts.op T ∈ D →
+                                                ContinuousLinearMap.adjoint (Shifts.op S) ∈ D →
+                                                  Shifts.sotClosure ↑D = Set.univ
+Shifts.rosenthal_prescribed_bilateral.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] (S : H ≃ₗᵢ[ℂ] H) (hS : Shifts.SimpleShift S) :
+  ∃ A,
+    Shifts.op S ∈ A ∧
+      ↑A ≠ Set.univ ∧
+        Shifts.sotClosure ↑A = ↑A ∧ ∀ (P : Submodule ℂ H), IsClosed ↑P → (∀ B ∈ A, ∀ x ∈ P, B x ∈ P) → P = ⊥ ∨ P = ⊤
+Shifts.ExactOrder.consequences.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+  {S T : E ≃ₗᵢ[ℂ] E} {n : ℕ} (h : Shifts.ExactOrder S T n) :
+  let W := ↑(Shifts.wotAlgebra (Shifts.pairAlg S T));
+  Shifts.TransitiveAt W n ∧
+    ¬Shifts.TransitiveAt W (n + 1) ∧
+      Shifts.sotClosure W = W ∧ ContinuousLinearMap.adjoint (Shifts.op S) ∉ W ∧ W ≠ Set.univ
+Shifts.wot_eq_sot.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+  (A : Subalgebra ℂ (E →L[ℂ] E)) : Shifts.wotClosure ↑A = Shifts.sotClosure ↑A
+def Shifts.sotClosure.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : InnerProductSpace ℂ E] → Set (E →L[ℂ] E) → Set (E →L[ℂ] E) :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℂ E] A => (fun B => ⇑B) ⁻¹' closure ((fun B => ⇑B) '' A)
+def Shifts.wotAlgebra.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℂ E] →
+      [inst_2 : CompleteSpace E] → Subalgebra ℂ (E →L[ℂ] E) → Subalgebra ℂ (E →L[ℂ] E) :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] A =>
+  { carrier := Shifts.wotClosure ↑A, mul_mem' := ⋯, one_mem' := ⋯, add_mem' := ⋯, zero_mem' := ⋯, algebraMap_mem' := ⋯ }
+'Shifts.shift_is_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifts.transitive_one_no_common_closed_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifts.rosenthal_prescribed_bilateral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifts.fixed_shift_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]

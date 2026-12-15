@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# Keep the two archived proof trees byte-identical, including their audit files.
+/lean/** -text
+/finite-block/** -text
+*.pdf binary

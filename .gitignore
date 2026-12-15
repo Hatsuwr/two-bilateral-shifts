@@ -1,0 +1,13 @@
+**/.lake/
+**/.replay-oleans/
+*.olean
+*.ilean
+**/__pycache__/
+/build-logs/
+*.aux
+*.fls
+*.log
+*.out
+*.synctex.gz
+/lean/reproduced.txt
+/lean/replay.txt

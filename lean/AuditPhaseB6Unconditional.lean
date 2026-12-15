@@ -1,0 +1,8 @@
+import Shifts.PhaseB6Unconditional
+#print axioms Shifts.B4CoefficientCandidate.mixPi_inner
+#print axioms Shifts.B4CoefficientCandidate.mix_onto_of_reconstruct
+#print axioms Shifts.B4CoefficientCandidate.exists_const_isometry_exact_range
+#print axioms Shifts.phaseB4TupleConstantRange_of_finite_coeffBase
+#print axioms Shifts.phaseB5Descent_unconditional
+#print axioms Shifts.phaseB6_countable
+#check Shifts.phaseB6_countable
