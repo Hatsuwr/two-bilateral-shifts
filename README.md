@@ -20,10 +20,10 @@ Fix **any** bilateral shift $S$ of multiplicity one on a complex Hilbert space. 
 
 Here $n$-transitivity means simultaneous approximation on every linearly independent $n$-tuple. The second shift can depend on $n$.
 
-There is more information in the proof. For the same pair at the chosen order, **one independent tuple** $x_1,\ldots,x_{n+1}$ with $\sum_i\|x_i\|^2=1$ works for every **nonempty** forward word $U$ in $S,T$. For each $A\in\mathcal A$,
+For the same pair at the chosen order, **one independent tuple** $x_1,\ldots,x_{n+1}$ with $\sum_i\lVert x_i\rVert^2=1$ works for every **nonempty** forward word $U$ in $S,T$. For each $A\in\mathcal A$,
 
 $$
-\sum_i\|Ax_i-U^*x_i\|^2 = 1 + \sum_i\|Ax_i\|^2.
+\sum_i\lVert Ax_i-U^*x_i\rVert^2 = 1 + \sum_i\lVert Ax_i\rVert^2.
 $$
 
 Thus the least squared error equals one, attained at zero. Adjoining the **first shift's adjoint** $S^*$ makes the algebra strongly dense in all bounded operators.
